@@ -1,0 +1,35 @@
+---
+description: React frontend development rules
+globs: frontend/**/*.{ts,tsx,css}
+---
+
+# React Frontend Rules
+
+## Project Structure
+- Components go in `frontend/src/components/`
+- API client functions go in `frontend/src/api/`
+- TypeScript types go in `frontend/src/types/`
+- Each component has its own CSS file (e.g., `Header.tsx` + `Header.css`)
+
+## Code Style
+- Use functional components with hooks
+- Use TypeScript for all files
+- Define prop interfaces for components
+- Use CSS custom properties defined in `index.css` for theming
+
+## CSS Variables (from index.css)
+- Colors: `--color-bg-primary`, `--color-accent-primary`, `--color-text-primary`, etc.
+- Typography: `--font-sans` (Outfit), `--font-mono` (JetBrains Mono)
+- Spacing: `--radius-sm`, `--radius-md`, `--radius-lg`, `--radius-xl`
+- Transitions: `--transition-fast`, `--transition-normal`, `--transition-slow`
+
+## API Integration
+- API functions are in `frontend/src/api/diarization.ts`
+- Use the proxy configured in `vite.config.ts` (requests to `/api` go to backend)
+
+## Running the Frontend
+```bash
+cd frontend
+npm install
+npm run dev
+```

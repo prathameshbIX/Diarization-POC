@@ -1,0 +1,14 @@
+---
+description: General coding guidelines for the Diarization POC project
+globs: *
+---
+
+# General Guidelines
+
+- Ensure all existing functionality remains exactly the same when making changes
+- Maintain a clean, consistent UI and improve overall user experience
+- Follow existing coding patterns used in the project
+- Ensure the solution is scalable, configurable, and production-ready
+- Do not add comments unless absolutely necessary
+- Keep code DRY (Don't Repeat Yourself)
+- Prefer simple, readable solutions over clever ones

@@ -1,0 +1,59 @@
+---
+description: API schemas and data structures
+globs: 
+  - backend/app/models/**/*.py
+  - frontend/src/types/**/*.ts
+---
+
+# API Schemas
+
+## Diarization Response Structure
+
+```typescript
+interface DiarizationResponse {
+  success: boolean;
+  engine: string;
+  filename: string;
+  result: {
+    speakers: Speaker[];
+    segments: Segment[];
+    total_duration: number;
+  };
+}
+
+interface Speaker {
+  id: string;
+  label: string;
+  color: string;  // hex color code
+}
+
+interface Segment {
+  speaker_id: string;
+  speaker_label: string;
+  start_time: number;  // seconds
+  end_time: number;    // seconds
+  text: string;
+}
+```
+
+## Engine Info Structure
+
+```typescript
+interface EngineInfo {
+  id: string;
+  name: string;
+  description: string;
+  available: boolean;
+}
+```
+
+## API Endpoints
+
+- `GET /api/engines` - Returns `{ engines: EngineInfo[] }`
+- `POST /api/diarize` - Accepts FormData with `file` and `engine`, returns `DiarizationResponse`
+- `GET /health` - Returns `{ status: "healthy" }`
+
+## Keep Schemas in Sync
+- Backend schemas: `backend/app/models/schemas.py`
+- Frontend types: `frontend/src/types/index.ts`
+- Always update both when changing data structures

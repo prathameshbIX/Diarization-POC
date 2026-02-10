@@ -1,0 +1,37 @@
+---
+description: Python backend development rules
+globs: backend/**/*.py
+---
+
+# Python Backend Rules
+
+## Package Management
+- Use `uv` commands for Python environment and dependency management
+- Run `uv sync` to install dependencies
+- Run `uv run <command>` to execute Python commands
+- Add dependencies to `pyproject.toml`
+
+## Project Structure
+- API routes go in `backend/app/api/`
+- Pydantic models go in `backend/app/models/`
+- Business logic goes in `backend/app/services/`
+- Diarization engines go in `backend/app/engines/`
+
+## Diarization Engines
+- All engines must inherit from `BaseDiarizationEngine` in `backend/app/engines/base.py`
+- Implement required properties: `name`, `description`
+- Implement required method: `async def diarize(self, audio_data: bytes, filename: str) -> DiarizationResult`
+- Register new engines in `DiarizationService` at `backend/app/services/diarization_service.py`
+
+## Code Style
+- Use type hints for all function parameters and return types
+- Use Pydantic models for request/response schemas
+- Use async/await for I/O operations
+- Follow PEP 8 conventions
+
+## Running the Backend
+```bash
+cd backend
+uv sync
+uv run uvicorn app.main:app --reload --port 8000
+```
