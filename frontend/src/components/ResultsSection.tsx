@@ -9,6 +9,46 @@ export function ResultsSection({ result }: ResultsSectionProps) {
   const { engine, filename, result: diarization } = result;
   const { speakers, segments, total_duration } = diarization;
 
+  const handleExport = () => {
+    let content = `Diarization Results\n`;
+    content += `${'='.repeat(50)}\n\n`;
+    content += `File: ${filename}\n`;
+    content += `Engine: ${engine}\n`;
+    content += `Duration: ${formatDuration(total_duration)}\n`;
+    content += `Speakers: ${speakers.length}\n\n`;
+
+    content += `Speakers Detected\n`;
+    content += `${'-'.repeat(30)}\n`;
+    speakers.forEach((speaker) => {
+      const speakerSegments = segments.filter((s) => s.speaker_id === speaker.id);
+      const speakerDuration = speakerSegments.reduce(
+        (acc, s) => acc + (s.end_time - s.start_time),
+        0
+      );
+      content += `${speaker.label}: ${speakerSegments.length} segments, ${formatDuration(speakerDuration)}\n`;
+    });
+
+    content += `\nTranscript\n`;
+    content += `${'-'.repeat(30)}\n`;
+    segments.forEach((segment) => {
+      content += `[${formatDuration(segment.start_time)} - ${formatDuration(segment.end_time)}] ${segment.speaker_label}\n`;
+      if (segment.text) {
+        content += `${segment.text}\n`;
+      }
+      content += `\n`;
+    });
+
+    const blob = new Blob([content], { type: 'text/plain' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `diarization_${filename.replace(/\.[^/.]+$/, '')}.txt`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  };
+
   return (
     <section className="results-section">
       <div className="results-header">
@@ -31,6 +71,14 @@ export function ResultsSection({ result }: ResultsSectionProps) {
             </span>
           </div>
         </div>
+        <button className="btn btn-export" onClick={handleExport}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" width="18" height="18">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          Export
+        </button>
       </div>
 
       <div className="speakers-overview">
