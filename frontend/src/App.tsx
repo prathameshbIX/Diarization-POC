@@ -17,7 +17,7 @@ function App() {
     getAvailableEngines()
       .then((data) => {
         const filteredEngines = data.engines.filter(
-          (engine) => engine.id === 'assemblyai'
+          (engine) => engine.id === 'assemblyai' || engine.id === 'gladia'
         );
         setEngines(filteredEngines);
         if (filteredEngines.length > 0) {

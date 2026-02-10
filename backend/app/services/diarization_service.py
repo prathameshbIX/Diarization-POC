@@ -4,6 +4,7 @@ from app.engines.base import BaseDiarizationEngine
 from app.engines.pyannote_engine import PyAnnoteEngine
 from app.engines.whisper_engine import WhisperEngine
 from app.engines.assemblyai_engine import AssemblyAIEngine
+from app.engines.gladia_engine import GladiaEngine
 
 
 class DiarizationService:
@@ -12,6 +13,7 @@ class DiarizationService:
             "pyannote": PyAnnoteEngine(),
             "whisper": WhisperEngine(),
             "assemblyai": AssemblyAIEngine(),
+            "gladia": GladiaEngine(),
         }
 
     def get_available_engines(self) -> List[EngineInfo]:

@@ -11,8 +11,9 @@ A proof-of-concept application for experimenting with different speaker diarizat
 │   │   ├── engines/           # Diarization engine implementations
 │   │   │   ├── base.py        # Base engine interface
 │   │   │   ├── pyannote_engine.py
-│   │   │   ├── whisper_engine.py
-│   │   │   └── assemblyai_engine.py
+    │   │   │   ├── whisper_engine.py
+    │   │   │   ├── assemblyai_engine.py
+    │   │   │   └── gladia_engine.py
 │   │   ├── models/            # Pydantic schemas
 │   │   ├── services/          # Business logic
 │   │   └── main.py            # FastAPI application
@@ -50,6 +51,7 @@ cp env.example .env
 ```
 HUGGINGFACE_TOKEN=your_huggingface_token_here
 ASSEMBLYAI_API_KEY=your_assemblyai_api_key_here
+GLADIA_API_KEY=your_gladia_api_key_here
 ```
 
 To get a HuggingFace token:
@@ -62,7 +64,27 @@ To get an AssemblyAI API key:
 - Create an account at https://www.assemblyai.com
 - Get your API key from https://www.assemblyai.com/app/account
 
-3. Install dependencies and run:
+To get a Gladia API key:
+- Create an account at https://www.gladia.io
+- Get your API key from https://app.gladia.io/account
+
+3. Create and activate a virtual environment:
+
+```bash
+uv venv
+```
+
+On Windows:
+```bash
+.venv\Scripts\activate
+```
+
+On macOS/Linux:
+```bash
+source .venv/bin/activate
+```
+
+4. Install dependencies and run:
 
 ```bash
 uv sync
@@ -128,6 +150,7 @@ class DiarizationService:
 | PyAnnote | ✅ Implemented | State-of-the-art speaker diarization using PyAnnote Audio 3.1 |
 | Whisper | 🔲 Mock | OpenAI Whisper with speaker diarization (returns mock data) |
 | AssemblyAI | ✅ Implemented | Cloud-based diarization using AssemblyAI API |
+| Gladia | ✅ Implemented | Cloud-based diarization using Gladia API |
 
 ## Notes
 
@@ -135,4 +158,5 @@ class DiarizationService:
 - First run will download the PyAnnote model (~1GB)
 - GPU acceleration is automatically used if available (CUDA)
 - AssemblyAI requires an API key from https://www.assemblyai.com
+- Gladia requires an API key from https://www.gladia.io
 
