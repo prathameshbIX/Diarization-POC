@@ -32,13 +32,34 @@ A proof-of-concept application for experimenting with different speaker diarizat
 - Python 3.10+
 - Node.js 18+
 - uv (Python package manager)
+- HuggingFace account with accepted PyAnnote model license
 
 ## Getting Started
 
 ### Backend Setup
 
+1. Create a `.env` file in the `backend/` directory:
+
 ```bash
 cd backend
+cp env.example .env
+```
+
+2. Add your HuggingFace token to `.env`:
+
+```
+HUGGINGFACE_TOKEN=your_huggingface_token_here
+```
+
+To get a HuggingFace token:
+- Create an account at https://huggingface.co
+- Accept the license at https://huggingface.co/pyannote/speaker-diarization-3.1
+- Accept the license at https://huggingface.co/pyannote/segmentation-3.0
+- Generate a token at https://huggingface.co/settings/tokens
+
+3. Install dependencies and run:
+
+```bash
 uv sync
 uv run uvicorn app.main:app --reload --port 8000
 ```
@@ -95,7 +116,17 @@ class DiarizationService:
 - `POST /api/diarize` - Process audio file with selected engine
 - `GET /health` - Health check endpoint
 
-## Current Status
+## Implemented Engines
 
-All engines currently return **mock data** for POC purposes. Real implementations can be added by modifying the respective engine files.
+| Engine | Status | Description |
+|--------|--------|-------------|
+| PyAnnote | ✅ Implemented | State-of-the-art speaker diarization using PyAnnote Audio 3.1 |
+| Whisper | 🔲 Mock | OpenAI Whisper with speaker diarization (returns mock data) |
+| AssemblyAI | 🔲 Mock | Cloud-based diarization API (returns mock data) |
+
+## Notes
+
+- PyAnnote requires a HuggingFace token and accepted model licenses
+- First run will download the PyAnnote model (~1GB)
+- GPU acceleration is automatically used if available (CUDA)
 
