@@ -8,7 +8,7 @@ import './App.css';
 
 function App() {
   const [engines, setEngines] = useState<EngineInfo[]>([]);
-  const [selectedEngine, setSelectedEngine] = useState<string>('pyannote');
+  const [selectedEngine, setSelectedEngine] = useState<string>('assemblyai');
   const [isLoading, setIsLoading] = useState(false);
   const [result, setResult] = useState<DiarizationResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -16,9 +16,12 @@ function App() {
   useEffect(() => {
     getAvailableEngines()
       .then((data) => {
-        setEngines(data.engines);
-        if (data.engines.length > 0) {
-          setSelectedEngine(data.engines[0].id);
+        const filteredEngines = data.engines.filter(
+          (engine) => engine.id === 'assemblyai'
+        );
+        setEngines(filteredEngines);
+        if (filteredEngines.length > 0) {
+          setSelectedEngine(filteredEngines[0].id);
         }
       })
       .catch((err) => {
