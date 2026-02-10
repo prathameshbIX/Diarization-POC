@@ -45,10 +45,11 @@ cd backend
 cp env.example .env
 ```
 
-2. Add your HuggingFace token to `.env`:
+2. Add your tokens to `.env`:
 
 ```
 HUGGINGFACE_TOKEN=your_huggingface_token_here
+ASSEMBLYAI_API_KEY=your_assemblyai_api_key_here
 ```
 
 To get a HuggingFace token:
@@ -56,6 +57,10 @@ To get a HuggingFace token:
 - Accept the license at https://huggingface.co/pyannote/speaker-diarization-3.1
 - Accept the license at https://huggingface.co/pyannote/segmentation-3.0
 - Generate a token at https://huggingface.co/settings/tokens
+
+To get an AssemblyAI API key:
+- Create an account at https://www.assemblyai.com
+- Get your API key from https://www.assemblyai.com/app/account
 
 3. Install dependencies and run:
 
@@ -122,11 +127,12 @@ class DiarizationService:
 |--------|--------|-------------|
 | PyAnnote | ✅ Implemented | State-of-the-art speaker diarization using PyAnnote Audio 3.1 |
 | Whisper | 🔲 Mock | OpenAI Whisper with speaker diarization (returns mock data) |
-| AssemblyAI | 🔲 Mock | Cloud-based diarization API (returns mock data) |
+| AssemblyAI | ✅ Implemented | Cloud-based diarization using AssemblyAI API |
 
 ## Notes
 
 - PyAnnote requires a HuggingFace token and accepted model licenses
 - First run will download the PyAnnote model (~1GB)
 - GPU acceleration is automatically used if available (CUDA)
+- AssemblyAI requires an API key from https://www.assemblyai.com
 
